@@ -17,10 +17,22 @@
 
 ```
 /
-├── client/          # WinForms-клиент (.NET)
-├── server/          # Python-сервер (API + алгоритмы + БД)
-├── docs/            # Документация по установке и настройке
-└── .vscode/         # Настройки VS Code для проекта
+├── server/
+│   ├── main.py
+│   ├── requirements.txt
+│   ├── algorithms/      # huffman, shannon_fano, hamming
+│   ├── api/             # routes, schemas
+│   ├── auth/            # jwt_handler, password_hash
+│   ├── db/              # models, database
+│   └── logs/            # logger
+├── client/
+│   ├── CodingApp.sln
+│   └── CodingApp/
+│       ├── Forms/       # Login, Register, Main
+│       ├── Services/    # ApiService
+│       └── Models/      # UserSession
+├── docs/
+└── .vscode/
 ```
 
 ## Быстрый старт (после установки стека)

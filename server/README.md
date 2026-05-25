@@ -10,7 +10,7 @@ py -3.12 -m venv .venv
 pip install -r requirements.txt
 copy .env.example .env
 # отредактируйте .env
-python -m app.main
+python main.py
 ```
 
 Проверка версии Python в venv:

@@ -32,6 +32,9 @@ bld/
 [Oo]bj/
 [Ll]og/
 [Ll]ogs/
+!server/logs/
+!server/logs/**
+server/logs/*.log
 *.nuget.props
 *.nuget.targets
 project.lock.json
