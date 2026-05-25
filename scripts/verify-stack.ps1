@@ -25,7 +25,7 @@ foreach ($c in $checks) {
     Write-Host "[$($c.Name)]" -NoNewline
     try {
         $out = Invoke-Expression $c.Cmd 2>&1 | Select-Object -First 1
-        Write-Host " OK — $out" -ForegroundColor Green
+        Write-Host " OK: $out" -ForegroundColor Green
     } catch {
         Write-Host " FAIL" -ForegroundColor Red
     }
