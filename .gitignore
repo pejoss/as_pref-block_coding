@@ -1,58 +1,9 @@
-# Python
-__pycache__/
-*.py[cod]
-*$py.class
-*.so
-.Python
-.venv/
-venv/
-env/
-.env
-*.egg-info/
+# Сборка и артефакты
 dist/
 build/
-.pytest_cache/
-.mypy_cache/
+publish/
+*.spec.bak
 
-# .NET
-bin/
-obj/
-*.user
-*.suo
-*.userosscache
-*.sln.docstates
-[Dd]ebug/
-[Rr]elease/
-x64/
-x86/
-[Aa][Rr][Mm]/
-[Aa][Rr][Mm]64/
-bld/
-[Bb]in/
-[Oo]bj/
-[Ll]og/
-[Ll]ogs/
-!server/logs/
-!server/logs/**
-server/logs/*.log
-*.nuget.props
-*.nuget.targets
-project.lock.json
-project.fragment.lock.json
-artifacts/
-
-# IDE
-.vs/
-.idea/
-*.swp
-*~
-
-# OS
-Thumbs.db
-Desktop.ini
-.DS_Store
-
-# Secrets
-*.local
-appsettings.*.local.json
-server/.env
+# PyInstaller
+server/build/
+server/dist/

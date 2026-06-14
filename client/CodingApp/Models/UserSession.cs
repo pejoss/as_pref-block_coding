@@ -1,8 +1,10 @@
 namespace CodingApp.Models;
 
-public sealed class UserSession
+/// <summary>Глобальная сессия пользователя.</summary>
+public static class UserSession
 {
-    public string Username { get; init; } = string.Empty;
-    public string AccessToken { get; init; } = string.Empty;
-    public bool IsAuthenticated => !string.IsNullOrWhiteSpace(AccessToken);
+    public static string Token { get; set; } = string.Empty;
+    public static string ServerUrl { get; set; } = "https://localhost:8000";
+
+    public static bool IsAuthenticated => !string.IsNullOrWhiteSpace(Token);
 }

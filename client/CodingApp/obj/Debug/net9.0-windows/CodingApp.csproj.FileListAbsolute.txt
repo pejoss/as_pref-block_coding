@@ -1,0 +1,14 @@
+D:\Users\User\Documents\3kurs\6 semestr\KR\CS_code\client\CodingApp\bin\Debug\net9.0-windows\CodingApp.exe
+D:\Users\User\Documents\3kurs\6 semestr\KR\CS_code\client\CodingApp\bin\Debug\net9.0-windows\CodingApp.deps.json
+D:\Users\User\Documents\3kurs\6 semestr\KR\CS_code\client\CodingApp\bin\Debug\net9.0-windows\CodingApp.runtimeconfig.json
+D:\Users\User\Documents\3kurs\6 semestr\KR\CS_code\client\CodingApp\bin\Debug\net9.0-windows\CodingApp.dll
+D:\Users\User\Documents\3kurs\6 semestr\KR\CS_code\client\CodingApp\bin\Debug\net9.0-windows\CodingApp.pdb
+D:\Users\User\Documents\3kurs\6 semestr\KR\CS_code\client\CodingApp\obj\Debug\net9.0-windows\CodingApp.GeneratedMSBuildEditorConfig.editorconfig
+D:\Users\User\Documents\3kurs\6 semestr\KR\CS_code\client\CodingApp\obj\Debug\net9.0-windows\CodingApp.AssemblyInfoInputs.cache
+D:\Users\User\Documents\3kurs\6 semestr\KR\CS_code\client\CodingApp\obj\Debug\net9.0-windows\CodingApp.AssemblyInfo.cs
+D:\Users\User\Documents\3kurs\6 semestr\KR\CS_code\client\CodingApp\obj\Debug\net9.0-windows\CodingApp.csproj.CoreCompileInputs.cache
+D:\Users\User\Documents\3kurs\6 semestr\KR\CS_code\client\CodingApp\obj\Debug\net9.0-windows\CodingApp.dll
+D:\Users\User\Documents\3kurs\6 semestr\KR\CS_code\client\CodingApp\obj\Debug\net9.0-windows\refint\CodingApp.dll
+D:\Users\User\Documents\3kurs\6 semestr\KR\CS_code\client\CodingApp\obj\Debug\net9.0-windows\CodingApp.pdb
+D:\Users\User\Documents\3kurs\6 semestr\KR\CS_code\client\CodingApp\obj\Debug\net9.0-windows\CodingApp.genruntimeconfig.cache
+D:\Users\User\Documents\3kurs\6 semestr\KR\CS_code\client\CodingApp\obj\Debug\net9.0-windows\ref\CodingApp.dll

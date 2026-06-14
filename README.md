@@ -50,15 +50,28 @@ pip install -r requirements.txt
 
 ```powershell
 cd client
-dotnet build
-dotnet run --project EncodingClient
+dotnet build CodingApp.sln
+dotnet run --project CodingApp\CodingApp.csproj
 ```
 
-### PostgreSQL
+### Сборка .exe (развёртывание)
 
-См. [docs/SETUP.md](docs/SETUP.md).
+```powershell
+.\scripts\build_all.ps1
+```
+
+См. [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
+
+## Документация
+
+- **Развёртывание (.exe):** [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md)
+- REST API: [docs/API.md](docs/API.md)
+- БД PostgreSQL: [docs/DATABASE.md](docs/DATABASE.md)
+- Интеграция: [docs/INTEGRATION.md](docs/INTEGRATION.md)
+- Установка стека: [docs/SETUP.md](docs/SETUP.md)
 
 ## Этапы разработки
 
 1. ✅ Установка и настройка стека, Git, структура `/server` и `/client`
-2. (далее по ТЗ) …
+2. UML, проектирование API
+3. Реализация REST API и алгоритмов

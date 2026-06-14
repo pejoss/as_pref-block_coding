@@ -1,0 +1,386 @@
+<mxfile host="Electron" agent="Cursor" pages="4">
+  <diagram id="overview" name="1. Обзор">
+    <mxGraphModel dx="1478" dy="873" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="900" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title1" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=18;fontStyle=1" value="UML — обзор архитектуры АС кодирования" vertex="1">
+          <mxGeometry height="40" width="800" x="400" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="legend" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;align=left;spacingLeft=10;fontSize=11;" value="&lt;b&gt;Типы связей&lt;/b&gt;&lt;br&gt;——▷ наследование (generalization)&lt;br&gt;- - - ▷ зависимость (dependency)&lt;br&gt;——▷ ассоциация&lt;br&gt;◆—— композиция&lt;br&gt;◇—— агрегация" vertex="1">
+          <mxGeometry height="110" width="220" x="220" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="client_pkg" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=13;" value="&lt;&lt;WinForms клиент&gt;&gt;&lt;br&gt;&lt;b&gt;CodingApp&lt;/b&gt;&lt;br&gt;Forms · Services · Models" vertex="1">
+          <mxGeometry height="90" width="280" x="120" y="280" as="geometry" />
+        </mxCell>
+        <mxCell id="server_pkg" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=13;" value="&lt;&lt;Python сервер&gt;&gt;&lt;br&gt;&lt;b&gt;FastAPI&lt;/b&gt;&lt;br&gt;api · auth · algorithms · db · logs" vertex="1">
+          <mxGeometry height="90" width="280" x="660" y="280" as="geometry" />
+        </mxCell>
+        <mxCell id="db_pkg" parent="1" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;fillColor=#f8cecc;strokeColor=#b85450;fontSize=13;" value="&lt;&lt;СУБД&gt;&gt;&lt;br&gt;&lt;b&gt;PostgreSQL&lt;/b&gt;&lt;br&gt;users · logs" vertex="1">
+          <mxGeometry height="100" width="160" x="720" y="520" as="geometry" />
+        </mxCell>
+        <mxCell id="e_c_s" edge="1" parent="1" source="client_pkg" style="endArrow=open;html=1;rounded=0;strokeWidth=2;fontSize=11;" target="server_pkg" value="HTTPS / JSON&lt;br&gt;REST API">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_s_d" edge="1" parent="1" source="server_pkg" style="endArrow=open;html=1;rounded=0;strokeWidth=2;fontSize=11;" target="db_pkg" value="SQLAlchemy&lt;br&gt;asyncpg">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="note1" parent="1" style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;darkOpacity=0.05;fillColor=#fff2cc;strokeColor=#d6b656;size=14;align=left;fontSize=11;" value="Клиент не содержит алгоритмов — только UI и HTTP-вызовы. Таблицы кодов (Huffman/Shannon) хранятся в MainForm для декодирования в сеансе." vertex="1">
+          <mxGeometry height="80" width="420" x="120" y="440" as="geometry" />
+        </mxCell>
+        <mxCell id="pages" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;align=left;spacingLeft=8;fontSize=11;" value="Листы диаграммы:&lt;br&gt;2 — Клиент (C#)&lt;br&gt;3 — Сервер (API, БД, auth)&lt;br&gt;4 — Алгоритмы и межслойные связи" vertex="1">
+          <mxGeometry height="90" width="260" x="470" y="90" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="client" name="2. Клиент">
+    <mxGraphModel dx="845" dy="499" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1800" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="cl_title" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;fontSize=16;fontStyle=1" value="Клиентская часть — C# / WinForms" vertex="1">
+          <mxGeometry height="30" width="400" x="500" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="cl_program" parent="1" style="swimlane;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=26;fillColor=#dae8fc;strokeColor=#6c8ebf;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;whiteSpace=wrap;html=1;" value="&lt;p style=&quot;margin:0;text-align:center;&quot;&gt;&lt;b&gt;Program&lt;/b&gt;&lt;/p&gt;&lt;hr/&gt;&lt;p style=&quot;margin:0 0 0 4px;&quot;&gt;&lt;i&gt;&amp;lt;&amp;lt;static&amp;gt;&amp;gt;&lt;/i&gt;&lt;/p&gt;&lt;hr/&gt;&lt;p style=&quot;margin:0 0 0 4px;&quot;&gt;+ Main(): void&lt;/p&gt;" vertex="1">
+          <mxGeometry height="100" width="200" x="80" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="cl_login" parent="1" style="swimlane;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=26;fillColor=#dae8fc;strokeColor=#6c8ebf;horizontalStack=0;resizeParent=1;whiteSpace=wrap;html=1;" value="&lt;p style=&quot;margin:0;text-align:center;&quot;&gt;&lt;b&gt;LoginForm&lt;/b&gt;&lt;/p&gt;&lt;hr/&gt;&lt;p style=&quot;margin:0 0 0 4px;&quot;&gt;- _txtServer, _txtLogin&lt;br/&gt;- _txtPassword, _btnLogin&lt;/p&gt;&lt;hr/&gt;&lt;p style=&quot;margin:0 0 0 4px;&quot;&gt;+ BtnLogin_Click()&lt;br/&gt;+ LnkRegister_LinkClicked()&lt;/p&gt;" vertex="1">
+          <mxGeometry height="130" width="220" x="80" y="240" as="geometry" />
+        </mxCell>
+        <mxCell id="cl_register" parent="1" style="swimlane;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=26;fillColor=#dae8fc;strokeColor=#6c8ebf;horizontalStack=0;resizeParent=1;whiteSpace=wrap;html=1;" value="&lt;p style=&quot;margin:0;text-align:center;&quot;&gt;&lt;b&gt;RegisterForm&lt;/b&gt;&lt;/p&gt;&lt;hr/&gt;&lt;p style=&quot;margin:0 0 0 4px;&quot;&gt;- _txtLogin, _txtPassword&lt;br/&gt;- _txtPasswordConfirm&lt;/p&gt;&lt;hr/&gt;&lt;p style=&quot;margin:0 0 0 4px;&quot;&gt;+ BtnRegister_Click()&lt;/p&gt;" vertex="1">
+          <mxGeometry height="110" width="220" x="80" y="420" as="geometry" />
+        </mxCell>
+        <mxCell id="cl_form" parent="1" style="swimlane;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=26;fillColor=#eeeeee;strokeColor=#999999;horizontalStack=0;resizeParent=1;whiteSpace=wrap;html=1;dashed=1;" value="&lt;p style=&quot;margin:0;text-align:center;&quot;&gt;&lt;b&gt;Form&lt;/b&gt;&lt;/p&gt;&lt;hr/&gt;&lt;p style=&quot;margin:0 0 0 4px;&quot;&gt;&lt;i&gt;&amp;lt;&amp;lt;WinForms&amp;gt;&amp;gt;&lt;/i&gt;&lt;/p&gt;" vertex="1">
+          <mxGeometry height="70" width="160" x="80" y="600" as="geometry" />
+        </mxCell>
+        <mxCell id="cl_main" parent="1" style="swimlane;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=26;fillColor=#dae8fc;strokeColor=#6c8ebf;horizontalStack=0;resizeParent=1;whiteSpace=wrap;html=1;" value="&lt;p style=&quot;margin:0;text-align:center;&quot;&gt;&lt;b&gt;MainForm&lt;/b&gt;&lt;/p&gt;&lt;hr/&gt;&lt;p style=&quot;margin:0 0 0 4px;&quot;&gt;- _api: ApiService&lt;br/&gt;- _huffmanTable, _shannonTable&lt;br/&gt;- _shannonBlockSize: int?&lt;br/&gt;- _hammingEncoded, _hammingDataLength&lt;/p&gt;&lt;hr/&gt;&lt;p style=&quot;margin:0 0 0 4px;&quot;&gt;+ ExecuteEncodeAsync()&lt;br/&gt;+ ExecuteDecodeAsync()&lt;br/&gt;+ SavePrefixEncodeOutputs()&lt;/p&gt;" vertex="1">
+          <mxGeometry height="160" width="240" x="300" y="560" as="geometry" />
+        </mxCell>
+        <mxCell id="cl_api" parent="1" style="swimlane;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=26;fillColor=#fff2cc;strokeColor=#d6b656;horizontalStack=0;resizeParent=1;whiteSpace=wrap;html=1;" value="&lt;p style=&quot;margin:0;text-align:center;&quot;&gt;&lt;b&gt;ApiService&lt;/b&gt;&lt;/p&gt;&lt;hr/&gt;&lt;p style=&quot;margin:0 0 0 4px;&quot;&gt;- _http: HttpClient&lt;br/&gt;+ BaseUrl: string&lt;/p&gt;&lt;hr/&gt;&lt;p style=&quot;margin:0 0 0 4px;&quot;&gt;+ RegisterAsync()&lt;br/&gt;+ LoginAsync()&lt;br/&gt;+ EncodeHuffmanAsync()&lt;br/&gt;+ EncodeShannonFanoAsync()&lt;br/&gt;+ EncodeHammingAsync()&lt;br/&gt;+ DecodeHuffmanAsync()&lt;br/&gt;+ DecodeShannonFanoAsync()&lt;br/&gt;+ DecodeHammingAsync()&lt;/p&gt;" vertex="1">
+          <mxGeometry height="210" width="240" x="620" y="280" as="geometry" />
+        </mxCell>
+        <mxCell id="cl_session" parent="1" style="swimlane;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=26;fillColor=#e1d5e7;strokeColor=#9673a6;horizontalStack=0;resizeParent=1;whiteSpace=wrap;html=1;" value="&lt;p style=&quot;margin:0;text-align:center;&quot;&gt;&lt;b&gt;UserSession&lt;/b&gt;&lt;/p&gt;&lt;hr/&gt;&lt;p style=&quot;margin:0 0 0 4px;&quot;&gt;&lt;i&gt;&amp;lt;&amp;lt;static&amp;gt;&amp;gt;&lt;/i&gt;&lt;/p&gt;&lt;hr/&gt;&lt;p style=&quot;margin:0 0 0 4px;&quot;&gt;+ Token: string&lt;br/&gt;+ ServerUrl: string&lt;br/&gt;+ IsAuthenticated: bool&lt;/p&gt;" vertex="1">
+          <mxGeometry height="120" width="200" x="980" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="cl_encode" parent="1" style="swimlane;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=26;fillColor=#e1d5e7;strokeColor=#9673a6;horizontalStack=0;resizeParent=1;whiteSpace=wrap;html=1;" value="&lt;p style=&quot;margin:0;text-align:center;&quot;&gt;&lt;b&gt;EncodeResult&lt;/b&gt;&lt;/p&gt;&lt;hr/&gt;&lt;p style=&quot;margin:0 0 0 4px;&quot;&gt;+ Encoded: string&lt;br/&gt;+ Table: Dictionary&lt;br/&gt;+ Report: string&lt;br/&gt;+ Stats: EncodingStats&lt;/p&gt;" vertex="1">
+          <mxGeometry height="110" width="200" x="980" y="240" as="geometry" />
+        </mxCell>
+        <mxCell id="cl_stats" parent="1" style="swimlane;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=26;fillColor=#e1d5e7;strokeColor=#9673a6;horizontalStack=0;resizeParent=1;whiteSpace=wrap;html=1;" value="&lt;p style=&quot;margin:0;text-align:center;&quot;&gt;&lt;b&gt;EncodingStats&lt;/b&gt;&lt;/p&gt;&lt;hr/&gt;&lt;p style=&quot;margin:0 0 0 4px;&quot;&gt;+ OriginalBits: int&lt;br/&gt;+ EncodedBits: int&lt;br/&gt;+ CompressionRatio: double&lt;/p&gt;" vertex="1">
+          <mxGeometry height="100" width="200" x="980" y="400" as="geometry" />
+        </mxCell>
+        <mxCell id="cl_hamming" parent="1" style="swimlane;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=26;fillColor=#e1d5e7;strokeColor=#9673a6;horizontalStack=0;resizeParent=1;whiteSpace=wrap;html=1;" value="&lt;p style=&quot;margin:0;text-align:center;&quot;&gt;&lt;b&gt;HammingResult&lt;/b&gt;&lt;/p&gt;&lt;hr/&gt;&lt;p style=&quot;margin:0 0 0 4px;&quot;&gt;+ Corrected, DataBits: string&lt;br/&gt;+ HadError, ErrorCorrected: bool&lt;br/&gt;+ ErrorCount: int&lt;br/&gt;+ ErrorPosition: int?&lt;/p&gt;" vertex="1">
+          <mxGeometry height="110" width="220" x="980" y="540" as="geometry" />
+        </mxCell>
+        <mxCell id="ce1" edge="1" parent="1" source="cl_program" style="endArrow=open;html=1;rounded=0;fontSize=10;" target="cl_login" value="запуск">
+          <mxGeometry relative="1" x="-0.6732" y="-3" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ce2" edge="1" parent="1" source="cl_login" style="endArrow=open;html=1;rounded=0;fontSize=10;" target="cl_main" value="после входа">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="190" y="520" />
+              <mxPoint x="420" y="520" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ce3" edge="1" parent="1" source="cl_login" style="endArrow=open;html=1;rounded=0;fontSize=10;" target="cl_register" value="регистрация">
+          <mxGeometry relative="1" x="-0.6" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ce4" edge="1" parent="1" source="cl_main" style="endArrow=block;endFill=0;html=1;rounded=0;" target="cl_form" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ce5" edge="1" parent="1" source="cl_login" style="endArrow=open;dashed=1;html=1;rounded=0;fontSize=10;" target="cl_api" value="использует">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ce6" edge="1" parent="1" source="cl_register" style="endArrow=open;dashed=1;html=1;rounded=0;fontSize=10;" target="cl_api" value="использует">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ce7" edge="1" parent="1" source="cl_main" style="endArrow=diamondThin;endFill=1;html=1;rounded=0;fontSize=10;startArrow=none;" target="cl_api" value="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ce8" edge="1" parent="1" source="cl_api" style="endArrow=open;dashed=1;html=1;rounded=0;fontSize=10;" target="cl_session" value="читает Token">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ce9" edge="1" parent="1" source="cl_api" style="endArrow=open;dashed=1;html=1;rounded=0;fontSize=10;" target="cl_session" value="записывает Token">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="920" y="200" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ce10" edge="1" parent="1" source="cl_api" style="endArrow=open;dashed=1;html=1;rounded=0;fontSize=10;" target="cl_encode" value="десериализует">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ce11" edge="1" parent="1" source="cl_api" style="endArrow=open;dashed=1;html=1;rounded=0;fontSize=10;" target="cl_hamming" value="десериализует">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ce12" edge="1" parent="1" source="cl_main" style="endArrow=open;dashed=1;html=1;rounded=0;fontSize=10;" target="cl_encode" value="получает">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ce13" edge="1" parent="1" source="cl_main" style="endArrow=open;dashed=1;html=1;rounded=0;fontSize=10;" target="cl_hamming" value="получает">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ce14" edge="1" parent="1" source="cl_encode" style="endArrow=diamondThin;endFill=1;html=1;rounded=0;fontSize=10;startArrow=none;" target="cl_stats" value="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="cl_legend" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;align=left;spacingLeft=8;fontSize=10;" value="&lt;b&gt;Связи&lt;/b&gt;&lt;br&gt;◆ композиция (владение)&lt;br&gt;- - - зависимость&lt;br&gt;——▷ ассоциация / навигация&lt;br&gt;——▷ наследование" vertex="1">
+          <mxGeometry height="90" width="200" x="1280" y="80" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="server" name="3. Сервер">
+    <mxGraphModel dx="771" dy="456" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2000" pageHeight="1200" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="sv_title" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;fontSize=16;fontStyle=1" value="Серверная часть — API, безопасность, данные" vertex="1">
+          <mxGeometry height="30" width="500" x="600" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="sv_fastapi" parent="1" style="swimlane;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=26;fillColor=#d5e8d4;strokeColor=#82b366;horizontalStack=0;resizeParent=1;whiteSpace=wrap;html=1;" value="&lt;p style=&quot;margin:0;text-align:center;&quot;&gt;&lt;b&gt;FastAPI&lt;/b&gt;&lt;/p&gt;&lt;hr/&gt;&lt;p style=&quot;margin:0 0 0 4px;&quot;&gt;&lt;i&gt;main.py&lt;/i&gt;&lt;/p&gt;&lt;hr/&gt;&lt;p style=&quot;margin:0 0 0 4px;&quot;&gt;+ lifespan()&lt;br/&gt;+ include_router()&lt;/p&gt;" vertex="1">
+          <mxGeometry height="100" width="180" x="80" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="sv_auth_r" parent="1" style="swimlane;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=26;fillColor=#d5e8d4;strokeColor=#82b366;horizontalStack=0;resizeParent=1;whiteSpace=wrap;html=1;" value="&lt;p style=&quot;margin:0;text-align:center;&quot;&gt;&lt;b&gt;auth_router&lt;/b&gt;&lt;/p&gt;&lt;hr/&gt;&lt;p style=&quot;margin:0 0 0 4px;&quot;&gt;&lt;i&gt;routes.py&lt;/i&gt;&lt;/p&gt;&lt;hr/&gt;&lt;p style=&quot;margin:0 0 0 4px;&quot;&gt;+ register()&lt;br/&gt;+ login()&lt;/p&gt;" vertex="1">
+          <mxGeometry height="110" width="180" x="320" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="sv_enc_r" parent="1" style="swimlane;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=26;fillColor=#d5e8d4;strokeColor=#82b366;horizontalStack=0;resizeParent=1;whiteSpace=wrap;html=1;" value="&lt;p style=&quot;margin:0;text-align:center;&quot;&gt;&lt;b&gt;encode_router&lt;/b&gt;&lt;/p&gt;&lt;hr/&gt;&lt;p style=&quot;margin:0 0 0 4px;&quot;&gt;+ encode_huffman()&lt;br/&gt;+ encode_shannon()&lt;br/&gt;+ encode_hamming()&lt;/p&gt;" vertex="1">
+          <mxGeometry height="110" width="200" x="320" y="200" as="geometry" />
+        </mxCell>
+        <mxCell id="sv_dec_r" parent="1" style="swimlane;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=26;fillColor=#d5e8d4;strokeColor=#82b366;horizontalStack=0;resizeParent=1;whiteSpace=wrap;html=1;" value="&lt;p style=&quot;margin:0;text-align:center;&quot;&gt;&lt;b&gt;decode_router&lt;/b&gt;&lt;/p&gt;&lt;hr/&gt;&lt;p style=&quot;margin:0 0 0 4px;&quot;&gt;+ decode_huffman()&lt;br/&gt;+ decode_shannon()&lt;br/&gt;+ decode_hamming()&lt;/p&gt;" vertex="1">
+          <mxGeometry height="110" width="200" x="320" y="340" as="geometry" />
+        </mxCell>
+        <mxCell id="sv_deps" parent="1" style="swimlane;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=26;fillColor=#fff2cc;strokeColor=#d6b656;horizontalStack=0;resizeParent=1;whiteSpace=wrap;html=1;" value="&lt;p style=&quot;margin:0;text-align:center;&quot;&gt;&lt;b&gt;get_current_user_id&lt;/b&gt;&lt;/p&gt;&lt;hr/&gt;&lt;p style=&quot;margin:0 0 0 4px;&quot;&gt;&lt;i&gt;deps.py&lt;/i&gt;&lt;/p&gt;&lt;hr/&gt;&lt;p style=&quot;margin:0 0 0 4px;&quot;&gt;+ verify Bearer JWT&lt;br/&gt;→ user_id: int&lt;/p&gt;" vertex="1">
+          <mxGeometry height="100" width="200" x="580" y="200" as="geometry" />
+        </mxCell>
+        <mxCell id="sv_jwt" parent="1" style="swimlane;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=26;fillColor=#ffe6cc;strokeColor=#d79b00;horizontalStack=0;resizeParent=1;whiteSpace=wrap;html=1;" value="&lt;p style=&quot;margin:0;text-align:center;&quot;&gt;&lt;b&gt;jwt_handler&lt;/b&gt;&lt;/p&gt;&lt;hr/&gt;&lt;p style=&quot;margin:0 0 0 4px;&quot;&gt;&lt;i&gt;auth/&lt;/i&gt;&lt;/p&gt;&lt;hr/&gt;&lt;p style=&quot;margin:0 0 0 4px;&quot;&gt;+ create_token(user_id)&lt;br/&gt;+ verify_token(token)&lt;/p&gt;" vertex="1">
+          <mxGeometry height="100" width="200" x="580" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="sv_pwd" parent="1" style="swimlane;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=26;fillColor=#ffe6cc;strokeColor=#d79b00;horizontalStack=0;resizeParent=1;whiteSpace=wrap;html=1;" value="&lt;p style=&quot;margin:0;text-align:center;&quot;&gt;&lt;b&gt;password_hash&lt;/b&gt;&lt;/p&gt;&lt;hr/&gt;&lt;p style=&quot;margin:0 0 0 4px;&quot;&gt;&lt;i&gt;auth/&lt;/i&gt;&lt;/p&gt;&lt;hr/&gt;&lt;p style=&quot;margin:0 0 0 4px;&quot;&gt;+ hash_password()&lt;br/&gt;+ verify_password()&lt;/p&gt;" vertex="1">
+          <mxGeometry height="100" width="200" x="580" y="340" as="geometry" />
+        </mxCell>
+        <mxCell id="sv_schemas" parent="1" style="swimlane;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=26;fillColor=#e1d5e7;strokeColor=#9673a6;horizontalStack=0;resizeParent=1;whiteSpace=wrap;html=1;" value="&lt;p style=&quot;margin:0;text-align:center;&quot;&gt;&lt;b&gt;Pydantic schemas&lt;/b&gt;&lt;/p&gt;&lt;hr/&gt;&lt;p style=&quot;margin:0 0 0 4px;&quot;&gt;&lt;i&gt;schemas.py&lt;/i&gt;&lt;/p&gt;&lt;hr/&gt;&lt;p style=&quot;margin:0 0 0 4px;&quot;&gt;RegisterRequest/Response&lt;br/&gt;LoginRequest/Response&lt;br/&gt;EncodeTextRequest/Response&lt;br/&gt;DecodeTextRequest/Response&lt;br/&gt;HammingEncode/Decode Request/Response&lt;/p&gt;" vertex="1">
+          <mxGeometry height="160" width="240" x="860" y="110" as="geometry" />
+        </mxCell>
+        <mxCell id="sv_base" parent="1" style="swimlane;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=26;fillColor=#f8cecc;strokeColor=#b85450;horizontalStack=0;resizeParent=1;whiteSpace=wrap;html=1;" value="&lt;p style=&quot;margin:0;text-align:center;&quot;&gt;&lt;b&gt;Base&lt;/b&gt;&lt;/p&gt;&lt;hr/&gt;&lt;p style=&quot;margin:0 0 0 4px;&quot;&gt;&lt;i&gt;DeclarativeBase&lt;/i&gt;&lt;/p&gt;" vertex="1">
+          <mxGeometry height="70" width="160" x="80" y="520" as="geometry" />
+        </mxCell>
+        <mxCell id="sv_user" parent="1" style="swimlane;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=26;fillColor=#f8cecc;strokeColor=#b85450;horizontalStack=0;resizeParent=1;whiteSpace=wrap;html=1;" value="&lt;p style=&quot;margin:0;text-align:center;&quot;&gt;&lt;b&gt;User&lt;/b&gt;&lt;/p&gt;&lt;hr/&gt;&lt;p style=&quot;margin:0 0 0 4px;&quot;&gt;+ id: int&lt;br/&gt;+ login: string&lt;br/&gt;+ password_hash: string&lt;br/&gt;+ role: string&lt;/p&gt;" vertex="1">
+          <mxGeometry height="110" width="180" x="80" y="640" as="geometry" />
+        </mxCell>
+        <mxCell id="sv_log" parent="1" style="swimlane;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=26;fillColor=#f8cecc;strokeColor=#b85450;horizontalStack=0;resizeParent=1;whiteSpace=wrap;html=1;" value="&lt;p style=&quot;margin:0;text-align:center;&quot;&gt;&lt;b&gt;Log&lt;/b&gt;&lt;/p&gt;&lt;hr/&gt;&lt;p style=&quot;margin:0 0 0 4px;&quot;&gt;+ id, user_id: int&lt;br/&gt;+ action: string&lt;br/&gt;+ time: datetime&lt;br/&gt;+ status: string&lt;/p&gt;" vertex="1">
+          <mxGeometry height="110" width="180" x="320" y="640" as="geometry" />
+        </mxCell>
+        <mxCell id="sv_db" parent="1" style="swimlane;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=26;fillColor=#f8cecc;strokeColor=#b85450;horizontalStack=0;resizeParent=1;whiteSpace=wrap;html=1;" value="&lt;p style=&quot;margin:0;text-align:center;&quot;&gt;&lt;b&gt;Database&lt;/b&gt;&lt;/p&gt;&lt;hr/&gt;&lt;p style=&quot;margin:0 0 0 4px;&quot;&gt;&lt;i&gt;database.py&lt;/i&gt;&lt;/p&gt;&lt;hr/&gt;&lt;p style=&quot;margin:0 0 0 4px;&quot;&gt;+ engine: AsyncEngine&lt;br/&gt;+ get_db() → AsyncSession&lt;br/&gt;+ init_db()&lt;/p&gt;" vertex="1">
+          <mxGeometry height="110" width="200" x="560" y="520" as="geometry" />
+        </mxCell>
+        <mxCell id="sv_repo" parent="1" style="swimlane;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=26;fillColor=#f8cecc;strokeColor=#b85450;horizontalStack=0;resizeParent=1;whiteSpace=wrap;html=1;" value="&lt;p style=&quot;margin:0;text-align:center;&quot;&gt;&lt;b&gt;repository&lt;/b&gt;&lt;/p&gt;&lt;hr/&gt;&lt;p style=&quot;margin:0 0 0 4px;&quot;&gt;&lt;i&gt;repository.py&lt;/i&gt;&lt;/p&gt;&lt;hr/&gt;&lt;p style=&quot;margin:0 0 0 4px;&quot;&gt;+ get_user_by_login()&lt;br/&gt;+ get_user_by_id()&lt;br/&gt;+ create_user()&lt;/p&gt;" vertex="1">
+          <mxGeometry height="110" width="200" x="560" y="690" as="geometry" />
+        </mxCell>
+        <mxCell id="sv_logger" parent="1" style="swimlane;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=26;fillColor=#f8cecc;strokeColor=#b85450;horizontalStack=0;resizeParent=1;whiteSpace=wrap;html=1;" value="&lt;p style=&quot;margin:0;text-align:center;&quot;&gt;&lt;b&gt;log_action&lt;/b&gt;&lt;/p&gt;&lt;hr/&gt;&lt;p style=&quot;margin:0 0 0 4px;&quot;&gt;&lt;i&gt;logs/logger.py&lt;/i&gt;&lt;/p&gt;&lt;hr/&gt;&lt;p style=&quot;margin:0 0 0 4px;&quot;&gt;+ log_action(db, user_id,&lt;br/&gt;  action, status) → Log&lt;/p&gt;" vertex="1">
+          <mxGeometry height="100" width="220" x="820" y="680" as="geometry" />
+        </mxCell>
+        <mxCell id="sv_pg" parent="1" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=12;fillColor=#f8cecc;strokeColor=#b85450;" value="&lt;b&gt;PostgreSQL&lt;/b&gt;&lt;br&gt;users · logs" vertex="1">
+          <mxGeometry height="90" width="140" x="820" y="520" as="geometry" />
+        </mxCell>
+        <mxCell id="se1" edge="1" parent="1" source="sv_fastapi" style="endArrow=open;html=1;rounded=0;" target="sv_auth_r" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="se2" edge="1" parent="1" source="sv_fastapi" style="endArrow=open;html=1;rounded=0;" target="sv_enc_r" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="se3" edge="1" parent="1" source="sv_fastapi" style="endArrow=open;html=1;rounded=0;" target="sv_dec_r" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="se4" edge="1" parent="1" source="sv_enc_r" style="endArrow=open;dashed=1;html=1;rounded=0;fontSize=10;" target="sv_deps" value="Depends">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="se5" edge="1" parent="1" source="sv_dec_r" style="endArrow=open;dashed=1;html=1;rounded=0;fontSize=10;" target="sv_deps" value="Depends">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="se6" edge="1" parent="1" source="sv_deps" style="endArrow=open;dashed=1;html=1;rounded=0;" target="sv_jwt" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="se7" edge="1" parent="1" source="sv_auth_r" style="endArrow=open;dashed=1;html=1;rounded=0;" target="sv_jwt" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="se8" edge="1" parent="1" source="sv_auth_r" style="endArrow=open;dashed=1;html=1;rounded=0;" target="sv_pwd" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="se9" edge="1" parent="1" source="sv_auth_r" style="endArrow=open;dashed=1;html=1;rounded=0;fontSize=10;" target="sv_schemas" value="request/response">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="se10" edge="1" parent="1" source="sv_enc_r" style="endArrow=open;dashed=1;html=1;rounded=0;fontSize=10;" target="sv_schemas" value="request/response">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="se11" edge="1" parent="1" source="sv_user" style="endArrow=block;endFill=0;html=1;rounded=0;" target="sv_base" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="se12" edge="1" parent="1" source="sv_log" style="endArrow=block;endFill=0;html=1;rounded=0;" target="sv_base" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="se13" edge="1" parent="1" source="sv_user" style="endArrow=diamondThin;endFill=0;html=1;rounded=0;fontSize=10;startArrow=none;" target="sv_log" value="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="se14" edge="1" parent="1" source="sv_log" style="endArrow=open;html=1;rounded=0;fontSize=10;" target="sv_user" value="0..*">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="se15" edge="1" parent="1" source="sv_repo" style="endArrow=open;dashed=1;html=1;rounded=0;fontSize=10;" target="sv_db" value="AsyncSession">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="se16" edge="1" parent="1" source="sv_repo" style="endArrow=open;dashed=1;html=1;rounded=0;fontSize=10;" target="sv_user" value="CRUD User">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="se17" edge="1" parent="1" source="sv_logger" style="endArrow=open;dashed=1;html=1;rounded=0;fontSize=10;" target="sv_log" value="INSERT Log">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="se18" edge="1" parent="1" source="sv_logger" style="endArrow=open;dashed=1;html=1;rounded=0;" target="sv_db" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="se19" edge="1" parent="1" source="sv_auth_r" style="endArrow=open;dashed=1;html=1;rounded=0;" target="sv_repo" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="410" y="480" />
+              <mxPoint x="660" y="480" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="se20" edge="1" parent="1" source="sv_enc_r" style="endArrow=open;dashed=1;html=1;rounded=0;fontSize=10;" target="sv_logger" value="log_action">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="930" y="255" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="se21" edge="1" parent="1" source="sv_db" style="endArrow=open;html=1;rounded=0;" target="sv_pg" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="se22" edge="1" parent="1" source="sv_auth_r" style="endArrow=open;dashed=1;html=1;rounded=0;fontSize=10;" target="sv_db" value="get_db">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="algorithms" name="4. Алгоритмы и связи">
+    <mxGraphModel dx="1365" dy="806" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2000" pageHeight="1200" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="xe2" edge="1" parent="1" source="xb_api" style="endArrow=open;html=1;rounded=0;strokeWidth=2;fontSize=10;" target="xb_routes" value="HTTPS JSON">
+          <mxGeometry relative="1" x="0.3" y="-10" as="geometry">
+            <mxPoint y="-1" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="xe5" edge="1" parent="1" source="xb_enc_res" style="endArrow=open;html=1;rounded=0;fontSize=10;dashed=1;" target="xb_enc_resp" value="≈">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="xe6" edge="1" parent="1" source="xb_ham_res" style="endArrow=open;html=1;rounded=0;fontSize=10;dashed=1;" target="xb_ham_resp" value="≈">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="al_title" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;fontSize=16;fontStyle=1" value="Алгоритмы кодирования и межслойные связи клиент ↔ сервер" vertex="1">
+          <mxGeometry height="30" width="700" x="450" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="al_common" parent="1" style="swimlane;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=26;fillColor=#fff2cc;strokeColor=#d6b656;horizontalStack=0;resizeParent=1;whiteSpace=wrap;html=1;" value="&lt;p style=&quot;margin:0;text-align:center;&quot;&gt;&lt;b&gt;common&lt;/b&gt;&lt;/p&gt;&lt;hr/&gt;&lt;p style=&quot;margin:0 0 0 4px;&quot;&gt;+ normalize_encoding_text()&lt;br/&gt;+ validate_binary_bits()&lt;br/&gt;+ char_frequencies()&lt;/p&gt;" vertex="1">
+          <mxGeometry height="100" width="220" x="80" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="al_hnode" parent="1" style="swimlane;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=26;fillColor=#dae8fc;strokeColor=#6c8ebf;horizontalStack=0;resizeParent=1;whiteSpace=wrap;html=1;" value="&lt;p style=&quot;margin:0;text-align:center;&quot;&gt;&lt;b&gt;HuffmanNode&lt;/b&gt;&lt;/p&gt;&lt;hr/&gt;&lt;p style=&quot;margin:0 0 0 4px;&quot;&gt;+ char, freq: int&lt;br/&gt;+ left, right: HuffmanNode&lt;/p&gt;" vertex="1">
+          <mxGeometry height="90" width="200" x="80" y="240" as="geometry" />
+        </mxCell>
+        <mxCell id="al_huff" parent="1" style="swimlane;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=26;fillColor=#dae8fc;strokeColor=#6c8ebf;horizontalStack=0;resizeParent=1;whiteSpace=wrap;html=1;" value="&lt;p style=&quot;margin:0;text-align:center;&quot;&gt;&lt;b&gt;huffman&lt;/b&gt;&lt;/p&gt;&lt;hr/&gt;&lt;p style=&quot;margin:0 0 0 4px;&quot;&gt;+ build_huffman_tree()&lt;br/&gt;+ encode_huffman()&lt;br/&gt;+ decode_huffman()&lt;/p&gt;" vertex="1">
+          <mxGeometry height="100" width="200" x="80" y="380" as="geometry" />
+        </mxCell>
+        <mxCell id="al_shannon" parent="1" style="swimlane;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=26;fillColor=#dae8fc;strokeColor=#6c8ebf;horizontalStack=0;resizeParent=1;whiteSpace=wrap;html=1;" value="&lt;p style=&quot;margin:0;text-align:center;&quot;&gt;&lt;b&gt;shannon_fano&lt;/b&gt;&lt;/p&gt;&lt;hr/&gt;&lt;p style=&quot;margin:0 0 0 4px;&quot;&gt;+ build_shannon_fano_table()&lt;br/&gt;+ encode_shannon()&lt;br/&gt;+ decode_shannon()&lt;br/&gt;+ encode/decode_shannon_block()&lt;/p&gt;" vertex="1">
+          <mxGeometry height="120" width="220" x="80" y="530" as="geometry" />
+        </mxCell>
+        <mxCell id="al_hamming" parent="1" style="swimlane;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=26;fillColor=#dae8fc;strokeColor=#6c8ebf;horizontalStack=0;resizeParent=1;whiteSpace=wrap;html=1;" value="&lt;p style=&quot;margin:0;text-align:center;&quot;&gt;&lt;b&gt;hamming&lt;/b&gt;&lt;/p&gt;&lt;hr/&gt;&lt;p style=&quot;margin:0 0 0 4px;&quot;&gt;+ encode_hamming()&lt;br/&gt;+ decode_hamming()&lt;br/&gt;+ extract_data_bits()&lt;/p&gt;" vertex="1">
+          <mxGeometry height="100" width="200" x="80" y="700" as="geometry" />
+        </mxCell>
+        <mxCell id="al_stats" parent="1" style="swimlane;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=26;fillColor=#fff2cc;strokeColor=#d6b656;horizontalStack=0;resizeParent=1;whiteSpace=wrap;html=1;" value="&lt;p style=&quot;margin:0;text-align:center;&quot;&gt;&lt;b&gt;statistics&lt;/b&gt;&lt;/p&gt;&lt;hr/&gt;&lt;p style=&quot;margin:0 0 0 4px;&quot;&gt;+ build_encoding_report()&lt;/p&gt;" vertex="1">
+          <mxGeometry height="80" width="200" x="360" y="380" as="geometry" />
+        </mxCell>
+        <mxCell id="al_router" parent="1" style="swimlane;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=26;fillColor=#d5e8d4;strokeColor=#82b366;horizontalStack=0;resizeParent=1;whiteSpace=wrap;html=1;" value="&lt;p style=&quot;margin:0;text-align:center;&quot;&gt;&lt;b&gt;encode/decode_router&lt;/b&gt;&lt;/p&gt;&lt;hr/&gt;&lt;p style=&quot;margin:0 0 0 4px;&quot;&gt;&lt;i&gt;routes.py&lt;/i&gt;&lt;/p&gt;" vertex="1">
+          <mxGeometry height="70" width="200" x="360" y="560" as="geometry" />
+        </mxCell>
+        <mxCell id="xb_api" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="&lt;b&gt;ApiService&lt;/b&gt;&lt;br&gt;(клиент)" vertex="1">
+          <mxGeometry height="60" width="160" x="720" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="xb_main" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="&lt;b&gt;MainForm&lt;/b&gt;&lt;br&gt;(клиент)" vertex="1">
+          <mxGeometry height="60" width="160" x="720" y="220" as="geometry" />
+        </mxCell>
+        <mxCell id="xb_enc_res" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" value="&lt;b&gt;EncodeResult&lt;/b&gt;&lt;br&gt;(клиент)" vertex="1">
+          <mxGeometry height="60" width="160" x="1000" y="110" as="geometry" />
+        </mxCell>
+        <mxCell id="xb_ham_res" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" value="&lt;b&gt;HammingResult&lt;/b&gt;&lt;br&gt;(клиент)" vertex="1">
+          <mxGeometry height="60" width="160" x="960" y="220" as="geometry" />
+        </mxCell>
+        <mxCell id="xb_routes" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" value="&lt;b&gt;APIRouter&lt;/b&gt;&lt;br&gt;(сервер)" vertex="1">
+          <mxGeometry height="60" width="160" x="720" y="380" as="geometry" />
+        </mxCell>
+        <mxCell id="xb_enc_resp" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" value="&lt;b&gt;EncodeTextResponse&lt;/b&gt;&lt;br&gt;(сервер)" vertex="1">
+          <mxGeometry height="60" width="180" x="990" y="360" as="geometry" />
+        </mxCell>
+        <mxCell id="xb_ham_resp" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" value="&lt;b&gt;HammingDecodeResponse&lt;/b&gt;&lt;br&gt;(сервер)" vertex="1">
+          <mxGeometry height="60" width="200" x="960" y="460" as="geometry" />
+        </mxCell>
+        <mxCell id="xb_table" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;align=left;spacingLeft=10;fontSize=11;" value="&lt;b&gt;Соответствие REST ↔ клиент&lt;/b&gt;&lt;br&gt;&lt;br&gt;POST /auth/login → LoginAsync → UserSession.Token&lt;br&gt;POST /encode/huffman → EncodeHuffmanAsync → EncodeResult&lt;br&gt;POST /encode/shannon (+ block_size) → EncodeShannonFanoAsync&lt;br&gt;POST /encode/hamming → EncodeHammingAsync → string&lt;br&gt;POST /decode/hamming → DecodeHammingAsync → HammingResult&lt;br&gt;&lt;br&gt;MainForm хранит _huffmanTable, _shannonTable, _shannonBlockSize для decode" vertex="1">
+          <mxGeometry height="160" width="480" x="720" y="560" as="geometry" />
+        </mxCell>
+        <mxCell id="ae1" edge="1" parent="1" source="al_huff" style="endArrow=open;dashed=1;html=1;rounded=0;fontSize=10;" target="al_hnode" value="строит">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ae2" edge="1" parent="1" source="al_huff" style="endArrow=open;dashed=1;html=1;rounded=0;" target="al_common" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ae3" edge="1" parent="1" source="al_shannon" style="endArrow=open;dashed=1;html=1;rounded=0;" target="al_common" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ae4" edge="1" parent="1" source="al_hamming" style="endArrow=open;dashed=1;html=1;rounded=0;" target="al_common" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ae5" edge="1" parent="1" source="al_huff" style="endArrow=open;dashed=1;html=1;rounded=0;fontSize=10;" target="al_stats" value="отчёт">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ae6" edge="1" parent="1" source="al_shannon" style="endArrow=open;dashed=1;html=1;rounded=0;fontSize=10;" target="al_stats" value="отчёт">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ae7" edge="1" parent="1" source="al_router" style="endArrow=open;dashed=1;html=1;rounded=0;fontSize=10;" target="al_huff" value="вызывает">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ae8" edge="1" parent="1" source="al_router" style="endArrow=open;dashed=1;html=1;rounded=0;fontSize=10;" target="al_shannon" value="вызывает">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ae9" edge="1" parent="1" source="al_router" style="endArrow=open;dashed=1;html=1;rounded=0;fontSize=10;" target="al_hamming" value="вызывает">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="xe1" edge="1" parent="1" source="xb_main" style="endArrow=diamondThin;endFill=1;html=1;rounded=0;fontSize=10;startArrow=none;" target="xb_api" value="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="xe3" edge="1" parent="1" source="xb_api" style="endArrow=open;dashed=1;html=1;rounded=0;fontSize=10;" target="xb_enc_res" value="JSON →">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="xe4" edge="1" parent="1" source="xb_api" style="endArrow=open;dashed=1;html=1;rounded=0;fontSize=10;" target="xb_ham_res" value="JSON →">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="xe7" edge="1" parent="1" source="xb_routes" style="endArrow=open;dashed=1;html=1;rounded=0;fontSize=10;" target="xb_enc_resp" value="возвращает">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="xe8" edge="1" parent="1" source="xb_routes" style="endArrow=open;dashed=1;html=1;rounded=0;fontSize=10;" target="xb_ham_resp" value="возвращает">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="xe9" edge="1" parent="1" source="xb_routes" style="endArrow=open;dashed=1;html=1;rounded=0;" target="al_router" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="460" y="410" />
+              <mxPoint x="460" y="595" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

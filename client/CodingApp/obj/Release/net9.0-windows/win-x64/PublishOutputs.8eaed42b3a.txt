@@ -1,0 +1,2 @@
+D:\Users\User\Documents\3kurs\6 semestr\KR\CS_code\dist\client\CodingApp.pdb
+D:\Users\User\Documents\3kurs\6 semestr\KR\CS_code\dist\client\CodingApp.exe
