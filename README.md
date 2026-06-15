@@ -60,18 +60,3 @@ dotnet run --project CodingApp\CodingApp.csproj
 .\scripts\build_all.ps1
 ```
 
-См. [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
-
-## Документация
-
-- **Развёртывание (.exe):** [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md)
-- REST API: [docs/API.md](docs/API.md)
-- БД PostgreSQL: [docs/DATABASE.md](docs/DATABASE.md)
-- Интеграция: [docs/INTEGRATION.md](docs/INTEGRATION.md)
-- Установка стека: [docs/SETUP.md](docs/SETUP.md)
-
-## Этапы разработки
-
-1. ✅ Установка и настройка стека, Git, структура `/server` и `/client`
-2. UML, проектирование API
-3. Реализация REST API и алгоритмов
